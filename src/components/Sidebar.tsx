@@ -2,7 +2,8 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import {
   BookOpen,
   Check,
-  MessageCircle,
+  Home,
+  Layers,
   MessageSquare,
   PanelLeftClose,
   Pencil,
@@ -13,7 +14,6 @@ import {
 } from 'lucide-react';
 import type {Conversation} from '../types/chat';
 import type {AppTab} from './BottomTabBar';
-import {LatinCrossIcon} from './LatinCrossIcon';
 import {PWAInstallButton} from './PWAInstallButton';
 import {ReinoLogo} from './ReinoLogo';
 
@@ -133,20 +133,19 @@ export function Sidebar({
   };
 
   const sidebarContent = (
-    <div className="relative flex h-full w-[260px] flex-col bg-[#111318]/95 backdrop-blur-xl border-r border-[#D4AF37]/[0.14] select-none overflow-hidden">
-      {/* Ultra-subtle architectural vertical slat accent along the left edge */}
+    <div className="relative flex h-full w-[264px] flex-col bg-[#12161F]/92 backdrop-blur-2xl border-r border-white/[0.08] select-none overflow-hidden">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-3 reino-architectural-slats opacity-80"
+        className="pointer-events-none absolute inset-y-0 left-0 w-3 reino-architectural-slats opacity-65"
       />
 
       {/* Brand Header */}
-      <div className="flex h-16 shrink-0 items-center justify-between px-4 border-b border-[#F4F1EA]/[0.06]">
+      <div className="flex h-14 shrink-0 items-center justify-between px-4 border-b border-white/[0.07]">
         <button
           type="button"
           onClick={handleNewChatClick}
-          className="rounded-lg py-1 pr-2 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]/60"
-          aria-label="Reino IA — Ir para nova conversa"
+          className="rounded-lg py-1 pr-2 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#08BFC1]"
+          aria-label="Reino IA — Ir para início"
         >
           <ReinoLogo compact />
         </button>
@@ -154,7 +153,7 @@ export function Sidebar({
         <button
           type="button"
           onClick={onToggleDesktop}
-          className="hidden lg:inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#9A968E] hover:bg-[#1A1D24] hover:text-[#F4F1EA] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]/60"
+          className="hidden lg:inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#9AA5B8] hover:bg-[#1D2432] hover:text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#08BFC1]"
           title="Recolher menu lateral"
           aria-label="Recolher menu lateral"
         >
@@ -164,24 +163,24 @@ export function Sidebar({
         <button
           type="button"
           onClick={onCloseMobile}
-          className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg text-[#9A968E] hover:bg-[#1A1D24] hover:text-[#F4F1EA] transition-colors duration-150"
+          className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg text-[#9AA5B8] hover:bg-[#1D2432] hover:text-white transition-colors duration-150"
           aria-label="Fechar menu lateral"
         >
           <X className="h-[18px] w-[18px]" strokeWidth={1.75} />
         </button>
       </div>
 
-      {/* Primary New Conversation CTA + Navigation Views */}
-      <div className="px-3.5 pt-4 pb-3 shrink-0 space-y-2.5 border-b border-[#F4F1EA]/[0.06]">
+      {/* Primary New Conversation 3D CTA + Navigation Views */}
+      <div className="px-3.5 pt-3.5 pb-3 shrink-0 space-y-2.5 border-b border-white/[0.07]">
         <button
           type="button"
           onClick={handleNewChatClick}
           disabled={isStreaming && activeId === null}
-          className="group relative flex w-full items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/30 bg-gradient-to-b from-[#1A1D24]/90 to-[#13151A]/95 px-4 py-2.5 text-[13.5px] font-medium text-[#F4F1EA] transition-all duration-200 hover:border-[#E8C872]/55 hover:bg-[#1A1D24] hover:shadow-[0_0_22px_rgba(212,175,55,0.14)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37] whitespace-nowrap"
+          className="group relative flex h-10 w-full items-center justify-center gap-2 rounded-xl reino-btn-3d px-4 text-[13.5px] font-medium text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#08BFC1] whitespace-nowrap"
         >
           <Plus
-            className="h-4 w-4 text-[#D4AF37] transition-transform duration-200 group-hover:rotate-90"
-            strokeWidth={2}
+            className="h-4 w-4 text-[#08BFC1] transition-transform duration-200 group-hover:rotate-90"
+            strokeWidth={2.1}
           />
           <span>Nova Conversa</span>
         </button>
@@ -189,9 +188,9 @@ export function Sidebar({
         <div className="grid grid-cols-2 gap-1.5" aria-label="Seções">
           {(
             [
-              {id: 'julia', label: 'Júlia'},
-              {id: 'biblia', label: 'Bíblia'},
-              {id: 'aprender', label: 'Aprender'},
+              {id: 'inicio', label: 'Início'},
+              {id: 'biblioteca', label: 'Biblioteca'},
+              {id: 'ferramentas', label: 'Ferramentas'},
               {id: 'perfil', label: 'Perfil'},
             ] as const
           ).map((tab) => {
@@ -204,17 +203,17 @@ export function Sidebar({
                   onSelectTab(tab.id);
                   onCloseMobile();
                 }}
-                className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-[12.5px] font-medium transition-colors whitespace-nowrap ${
+                className={`flex h-9 items-center gap-2 rounded-lg px-2.5 text-[12px] font-medium transition-all whitespace-nowrap ${
                   isTabActive
-                    ? 'bg-[#1E1A11] text-[#E8C872] border border-[#D4AF37]/30'
-                    : 'text-[#9A968E] border border-transparent hover:bg-[#1A1D24]/60 hover:text-[#F4F1EA]'
+                    ? 'bg-[#08BFC1]/15 text-[#33DCE0] border border-[#08BFC1]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
+                    : 'text-[#B7C1D1] border border-transparent hover:bg-white/[0.05] hover:text-white'
                 }`}
               >
-                {tab.id === 'julia' && <MessageCircle className="h-3.5 w-3.5 shrink-0" />}
-                {tab.id === 'biblia' && <BookOpen className="h-3.5 w-3.5 shrink-0" />}
-                {tab.id === 'aprender' && <LatinCrossIcon className="h-3.5 w-3.5 shrink-0" />}
+                {tab.id === 'inicio' && <Home className="h-3.5 w-3.5 shrink-0" />}
+                {tab.id === 'biblioteca' && <BookOpen className="h-3.5 w-3.5 shrink-0" />}
+                {tab.id === 'ferramentas' && <Layers className="h-3.5 w-3.5 shrink-0" />}
                 {tab.id === 'perfil' && <User className="h-3.5 w-3.5 shrink-0" />}
-                <span>{tab.label}</span>
+                <span className="truncate">{tab.label}</span>
               </button>
             );
           })}
@@ -224,18 +223,18 @@ export function Sidebar({
       {/* Conversation History List */}
       <nav
         aria-label="Histórico de conversas"
-        className="flex-1 overflow-y-auto px-3 py-2 space-y-5"
+        className="flex-1 overflow-y-auto px-3 py-2.5 space-y-5"
       >
         {grouped.length === 0 ? (
           <div className="px-3 py-10 text-center">
-            <p className="text-[12.5px] leading-relaxed text-[#9A968E]/70">
-              Suas conversas com a Júlia ficarão organizadas aqui.
+            <p className="text-[12.5px] leading-relaxed text-[#9AA5B8]">
+              Suas conversas com a Reino IA ficarão organizadas aqui.
             </p>
           </div>
         ) : (
           grouped.map((group) => (
             <div key={group.label} className="space-y-1">
-              <div className="px-2.5 pb-1 text-[11px] font-medium tracking-[0.04em] text-[#9A968E]/65">
+              <div className="px-2.5 pb-1 text-[11px] font-medium tracking-[0.04em] text-[#9AA5B8]/80">
                 {group.label}
               </div>
 
@@ -248,7 +247,7 @@ export function Sidebar({
                   return (
                     <div
                       key={conv.id}
-                      className="flex items-center gap-1 rounded-lg border border-[#D4AF37]/45 bg-[#1A1D24] px-2 py-1.5"
+                      className="flex items-center gap-1 rounded-lg border border-[#08BFC1]/50 bg-[#1B2230] px-2 py-1.5"
                     >
                       <input
                         ref={editInputRef}
@@ -265,12 +264,12 @@ export function Sidebar({
                           }
                         }}
                         aria-label="Renomear conversa"
-                        className="min-w-0 flex-1 bg-transparent text-[13px] text-[#F4F1EA] focus:outline-none"
+                        className="min-w-0 flex-1 bg-transparent text-[13px] text-white focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={commitEditing}
-                        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#E8C872] hover:bg-[#D4AF37]/15 transition-colors"
+                        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#08BFC1] hover:bg-[#08BFC1]/15 transition-colors"
                         aria-label="Salvar novo título"
                       >
                         <Check className="h-3.5 w-3.5" />
@@ -278,7 +277,7 @@ export function Sidebar({
                       <button
                         type="button"
                         onClick={cancelEditing}
-                        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#9A968E] hover:bg-[#F4F1EA]/10 hover:text-[#F4F1EA] transition-colors"
+                        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#9AA5B8] hover:bg-white/10 hover:text-white transition-colors"
                         aria-label="Cancelar edição"
                       >
                         <X className="h-3.5 w-3.5" />
@@ -291,9 +290,9 @@ export function Sidebar({
                   return (
                     <div
                       key={conv.id}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-red-400/25 bg-[#1A1D24] px-2.5 py-2"
+                      className="flex items-center justify-between gap-2 rounded-lg border border-red-400/30 bg-[#1D222D] px-2.5 py-2"
                     >
-                      <span className="text-[12.5px] text-[#F4F1EA]/90 truncate">
+                      <span className="text-[12.5px] text-white/90 truncate">
                         Excluir conversa?
                       </span>
                       <div className="flex items-center gap-1 shrink-0">
@@ -310,7 +309,7 @@ export function Sidebar({
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
-                          className="rounded-md px-1.5 py-1 text-[11.5px] text-[#9A968E] hover:text-[#F4F1EA] transition-colors"
+                          className="rounded-md px-1.5 py-1 text-[11.5px] text-[#9AA5B8] hover:text-white transition-colors"
                         >
                           Não
                         </button>
@@ -324,22 +323,22 @@ export function Sidebar({
                     key={conv.id}
                     className={`group relative flex items-center rounded-lg border transition-all duration-150 ${
                       isActive
-                        ? 'border-[#D4AF37]/25 bg-[#1A1D24]/95 text-[#F4F1EA]'
-                        : 'border-transparent text-[#9A968E] hover:bg-[#1A1D24]/55 hover:text-[#F4F1EA]'
+                        ? 'border-white/[0.12] bg-white/[0.06] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                        : 'border-transparent text-[#B7C1D1] hover:bg-white/[0.04] hover:text-white'
                     }`}
                   >
                     <button
                       type="button"
                       onClick={() => handleSelect(conv.id)}
-                      className="flex min-w-0 flex-1 items-center gap-2.5 px-2.5 py-2 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]/60 rounded-lg"
+                      className="flex min-w-0 flex-1 items-center gap-2.5 px-2.5 py-2 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#08BFC1] rounded-lg"
                     >
                       <MessageSquare
                         className={`h-3.5 w-3.5 shrink-0 transition-colors ${
                           isActive
-                            ? 'text-[#D4AF37]'
-                            : 'text-[#9A968E]/60 group-hover:text-[#D4AF37]/75'
+                            ? 'text-[#08BFC1]'
+                            : 'text-[#8C97AB] group-hover:text-[#08BFC1]/80'
                         }`}
-                        strokeWidth={1.7}
+                        strokeWidth={1.75}
                       />
                       <span className="truncate text-[13px] font-normal leading-snug">
                         {conv.title}
@@ -359,7 +358,7 @@ export function Sidebar({
                           e.stopPropagation();
                           startEditing(conv);
                         }}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[#9A968E] hover:bg-[#F4F1EA]/[0.08] hover:text-[#E8C872] transition-colors"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[#9AA5B8] hover:bg-white/10 hover:text-[#C7A653] transition-colors"
                         title="Renomear conversa"
                         aria-label={`Renomear conversa ${conv.title}`}
                       >
@@ -371,7 +370,7 @@ export function Sidebar({
                           e.stopPropagation();
                           setConfirmDeleteId(conv.id);
                         }}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[#9A968E] hover:bg-red-500/15 hover:text-red-300 transition-colors"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[#9AA5B8] hover:bg-red-500/15 hover:text-red-300 transition-colors"
                         title="Excluir conversa"
                         aria-label={`Excluir conversa ${conv.title}`}
                       >
@@ -387,10 +386,10 @@ export function Sidebar({
       </nav>
 
       {/* Minimal Footer */}
-      <footer className="shrink-0 border-t border-[#F4F1EA]/[0.06] px-4 py-3.5 space-y-2.5">
+      <footer className="shrink-0 border-t border-white/[0.07] px-4 py-3.5 space-y-2.5">
         <PWAInstallButton />
-        <p className="text-[11.5px] tracking-[0.02em] text-[#9A968E]/70">
-          Reino IA <span className="mx-1 text-[#D4AF37]/50">·</span> Conhecimento Cristão
+        <p className="text-[11.5px] tracking-[0.02em] text-[#9AA5B8]">
+          Reino IA <span className="mx-1 text-[#C7A653]">·</span> Conhecimento Cristão
         </p>
       </footer>
     </div>
@@ -398,17 +397,15 @@ export function Sidebar({
 
   return (
     <>
-      {/* Desktop collapsible sidebar */}
       <aside
         aria-label="Navegação lateral"
         className={`hidden lg:block shrink-0 transition-[width] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${
-          isOpen ? 'w-[260px]' : 'w-0'
+          isOpen ? 'w-[264px]' : 'w-0'
         }`}
       >
         {sidebarContent}
       </aside>
 
-      {/* Mobile slide-over drawer */}
       <div
         className={`fixed inset-0 z-40 lg:hidden transition-opacity duration-200 ${
           isOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
@@ -417,11 +414,11 @@ export function Sidebar({
       >
         <div
           onClick={onCloseMobile}
-          className="absolute inset-0 bg-black/65 backdrop-blur-[3px]"
+          className="absolute inset-0 bg-black/70 backdrop-blur-[4px]"
         />
         <aside
           aria-label="Menu lateral móvel"
-          className={`relative z-10 h-full w-[260px] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`relative z-10 h-full w-[264px] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             isOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >

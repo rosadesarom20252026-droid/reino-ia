@@ -26,8 +26,8 @@ export default defineConfig(() => {
           description:
             'Uma inteligência artificial a serviço do conhecimento cristão, apresentada por Júlia.',
           lang: 'pt-BR',
-          theme_color: '#0A0B0E',
-          background_color: '#0A0B0E',
+          theme_color: '#171B23',
+          background_color: '#171B23',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: '/',
@@ -55,6 +55,7 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,woff,woff2}'],
+          globIgnores: ['assets/aistudio/**'],
           navigateFallbackDenylist: [/^\/api\//],
           runtimeCaching: [
             {

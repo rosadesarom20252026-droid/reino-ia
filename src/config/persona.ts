@@ -7,34 +7,47 @@ export const JULIA_PROFILE = {
   ecosystem: 'Reino Design',
   statusOnline: 'Online',
   statusStreaming: 'Respondendo',
-  avatarUrl: '/assets/aistudio/1796051396074_ca71d785.jpg',
-  brandSubtitle: 'Inteligência artificial a serviço do conhecimento cristão',
-  greetingHeadline: 'Olá! Eu sou a Júlia.',
-  greetingSubtext: 'Como posso ajudar você hoje?',
+  brandSubtitle: 'Explore a Palavra, aprofunde seu conhecimento e desenvolva suas ideias.',
+  greetingHeadline: 'Olá! Como posso ajudar?',
+  greetingSubtext: 'Explore a Palavra, aprofunde seu conhecimento e desenvolva suas ideias.',
 } as const;
 
 export const QUICK_PROMPTS: QuickPrompt[] = [
   {
-    id: 'converse-com-a-julia',
-    category: 'Diálogo',
-    title: 'CONVERSE COM A JÚLIA',
-    description: 'Faça perguntas e receba auxílio.',
+    id: 'estudar-biblia',
+    category: 'Biblioteca',
+    title: 'Estudar a Bíblia',
+    description: 'Acesse as Escrituras e estudos.',
     prompt: '',
   },
   {
-    id: 'biblia',
-    category: 'Escrituras',
-    title: 'BÍBLIA',
-    description: 'Acesse e pesquise as Escrituras.',
+    id: 'preparar-pregacao',
+    category: 'Ferramenta',
+    title: 'Preparar pregação',
+    description: 'Estruture tema, texto-base e esboço.',
     prompt:
-      'Olá, Júlia! Gostaria de pesquisar e compreender melhor uma passagem das Escrituras. Pode me ajudar a encontrar ou estudar um texto bíblico?',
+      'Olá! Quero preparar uma pregação bíblica. Ajude-me a estruturar o tema, o texto-base, a introdução, os tópicos principais e a aplicação prática. Por qual passagem ou assunto devo começar?',
   },
   {
-    id: 'conhecimento-cristao',
-    category: 'Fundamentos',
-    title: 'CONHECIMENTO CRISTÃO',
-    description: 'Jesus, pecado, salvação, fé e mais.',
+    id: 'teologia',
+    category: 'Conhecimento',
+    title: 'Teologia',
+    description: 'Explore doutrinas e fundamentos bíblicos.',
     prompt:
-      'Olá, Júlia! Quero aprender mais sobre o conhecimento cristão — temas como Jesus, pecado, salvação e fé. Por qual assunto podemos começar?',
+      'Olá! Quero aprofundar meu conhecimento teológico com base nas Escrituras. Que tema fundamental da fé cristã podemos estudar agora?',
+  },
+  {
+    id: 'devocional',
+    category: 'Espiritualidade',
+    title: 'Devocional',
+    description: 'Leitura, reflexão e oração para hoje.',
+    prompt:
+      'Olá! Prepare um devocional bíblico objetivo e edificante para hoje, com uma passagem das Escrituras, reflexão prática e um direcionamento de oração.',
   },
 ];
+
+export const REINO_KIDS_INFO = {
+  title: 'REINO KIDS',
+  description:
+    'Um ambiente de descobertas, aprendizado e conhecimento cristão para crianças.',
+} as const;

@@ -5,9 +5,16 @@ import {Composer} from './components/Composer';
 import {Header} from './components/Header';
 import {MessageItem} from './components/MessageItem';
 import {OfflineIndicator} from './components/OfflineIndicator';
+import {ReinoKidsPreview} from './components/ReinoKidsPreview';
 import {Sidebar} from './components/Sidebar';
-import {BibleTabView, LearnTabView, ProfileTabView} from './components/TabViews';
+import {
+  LibraryTabView,
+  ProfileTabView,
+  ToolsTabView,
+  type LibrarySection,
+} from './components/TabViews';
 import {WelcomeHero} from './components/WelcomeHero';
+import {useBibleStorage} from './hooks/useBibleFavorites';
 import {useConversations} from './hooks/useConversations';
 import {sendChatMessage, type ChatHistoryMessage} from './services/chatService';
 import type {Message, QuickPrompt} from './types/chat';
@@ -29,10 +36,15 @@ export default function App() {
     clearAllConversations,
   } = useConversations();
 
+  const {setPosition: setBiblePosition} = useBibleStorage();
+
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true,
   );
-  const [activeTab, setActiveTab] = useState<AppTab>('julia');
+  const [activeTab, setActiveTab] = useState<AppTab>('inicio');
+  const [librarySection, setLibrarySection] = useState<LibrarySection>('biblia');
+  const [showReinoKids, setShowReinoKids] = useState(false);
+
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [loadingMessageId, setLoadingMessageId] = useState<string | null>(null);
@@ -62,23 +74,31 @@ export default function App() {
     const isNearBottom = distanceFromBottom < 96;
     shouldAutoScrollRef.current = isNearBottom;
     setShowScrollBottom(
-      activeTab === 'julia' && !isNearBottom && messages.length > 0,
+      activeTab === 'inicio' &&
+        !showReinoKids &&
+        !isNearBottom &&
+        messages.length > 0,
     );
-  }, [activeTab, messages.length]);
+  }, [activeTab, messages.length, showReinoKids]);
 
   useEffect(() => {
-    if (activeTab === 'julia' && shouldAutoScrollRef.current && messages.length > 0) {
+    if (
+      activeTab === 'inicio' &&
+      !showReinoKids &&
+      shouldAutoScrollRef.current &&
+      messages.length > 0
+    ) {
       scrollToBottom('smooth');
     }
-  }, [activeTab, messages, isLoading, scrollToBottom]);
+  }, [activeTab, showReinoKids, messages, isLoading, scrollToBottom]);
 
   useEffect(() => {
     shouldAutoScrollRef.current = true;
     setShowScrollBottom(false);
-    if (activeTab === 'julia' && messages.length > 0) {
+    if (activeTab === 'inicio' && !showReinoKids && messages.length > 0) {
       scrollToBottom('auto');
     }
-  }, [activeId, activeTab, scrollToBottom]);
+  }, [activeId, activeTab, showReinoKids, scrollToBottom]);
 
   const stopGeneration = useCallback(() => {
     if (abortControllerRef.current) {
@@ -157,7 +177,8 @@ export default function App() {
       const content = (overrideText ?? input).trim();
       if (!content || isLoading) return;
 
-      setActiveTab('julia');
+      setShowReinoKids(false);
+      setActiveTab('inicio');
       if (!overrideText) {
         setInput('');
       }
@@ -242,10 +263,19 @@ export default function App() {
     );
   }, [activeConversation, createId, isLoading, replaceMessages, requestJuliaReply]);
 
+  const handleSelectTab = useCallback((tab: AppTab) => {
+    setShowReinoKids(false);
+    if (tab === 'biblioteca') {
+      setLibrarySection('biblia');
+    }
+    setActiveTab(tab);
+  }, []);
+
   const handleNewChat = useCallback(() => {
     stopGeneration();
     startNewChat();
-    setActiveTab('julia');
+    setShowReinoKids(false);
+    setActiveTab('inicio');
     window.setTimeout(() => composerInputRef.current?.focus(), 0);
   }, [startNewChat, stopGeneration]);
 
@@ -255,7 +285,8 @@ export default function App() {
         stopGeneration();
       }
       selectConversation(id);
-      setActiveTab('julia');
+      setShowReinoKids(false);
+      setActiveTab('inicio');
     },
     [activeId, selectConversation, stopGeneration],
   );
@@ -273,13 +304,16 @@ export default function App() {
   const handleClearHistory = useCallback(() => {
     stopGeneration();
     clearAllConversations();
-    setActiveTab('julia');
+    setShowReinoKids(false);
+    setActiveTab('inicio');
   }, [clearAllConversations, stopGeneration]);
 
   const handleSelectShortcut = useCallback(
     (item: QuickPrompt) => {
-      if (item.id === 'biblia') {
-        setActiveTab('biblia');
+      if (item.id === 'estudar-biblia') {
+        setShowReinoKids(false);
+        setLibrarySection('estudos');
+        setActiveTab('biblioteca');
         return;
       }
       if (!item.prompt.trim()) {
@@ -298,6 +332,16 @@ export default function App() {
     [handleSendMessage],
   );
 
+  const handleOpenBibleFavorite = useCallback(
+    (bookId: string, chapter: number) => {
+      setBiblePosition(bookId, chapter);
+      setShowReinoKids(false);
+      setLibrarySection('biblia');
+      setActiveTab('biblioteca');
+    },
+    [setBiblePosition],
+  );
+
   const lastAssistantIndex = (() => {
     for (let i = messages.length - 1; i >= 0; i -= 1) {
       if (messages[i].role === 'model') return i;
@@ -306,7 +350,7 @@ export default function App() {
   })();
 
   return (
-    <div className="relative flex h-dvh w-full overflow-hidden reino-obsidian-texture text-[#F4F1EA]">
+    <div className="relative flex h-dvh w-full overflow-hidden reino-tech-canvas text-white">
       {/* Collapsible Left Sidebar / Mobile Drawer */}
       <Sidebar
         conversations={conversations}
@@ -316,7 +360,7 @@ export default function App() {
         isStreaming={isLoading}
         onCloseMobile={() => setIsSidebarOpen(false)}
         onToggleDesktop={() => setIsSidebarOpen((prev) => !prev)}
-        onSelectTab={setActiveTab}
+        onSelectTab={handleSelectTab}
         onNewChat={handleNewChat}
         onSelectChat={handleSelectChat}
         onRenameChat={renameConversation}
@@ -325,18 +369,18 @@ export default function App() {
 
       {/* Main Conversational Workspace */}
       <main className="relative flex min-w-0 flex-1 flex-col overflow-hidden">
-        {/* Indirect warm gold cove ambient lighting along top architectural edge */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-56 reino-ambient-cove"
         />
 
-        {/* Minimal Top Header */}
+        {/* Minimal Top Header with REINO IA Crown Logo */}
         <Header
           isSidebarOpen={isSidebarOpen}
           isStreaming={isLoading}
           onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)}
           onNewChat={handleNewChat}
+          onGoHome={() => handleSelectTab('inicio')}
         />
 
         {/* Scrollable Active View */}
@@ -345,19 +389,27 @@ export default function App() {
           onScroll={handleScroll}
           className="relative flex flex-1 flex-col overflow-y-auto scroll-smooth"
         >
-          {activeTab === 'biblia' ? (
-            <BibleTabView onAskJulia={handleAskFromTab} />
-          ) : activeTab === 'aprender' ? (
-            <LearnTabView onAskJulia={handleAskFromTab} />
+          {activeTab === 'biblioteca' ? (
+            <LibraryTabView
+              initialSection={librarySection}
+              onAskJulia={handleAskFromTab}
+            />
+          ) : activeTab === 'ferramentas' ? (
+            <ToolsTabView onAskJulia={handleAskFromTab} />
           ) : activeTab === 'perfil' ? (
             <ProfileTabView
-              conversationsCount={conversations.length}
+              conversations={conversations}
+              onSelectConversation={handleSelectChat}
+              onOpenBibleFavorite={handleOpenBibleFavorite}
               onStartNewChat={handleNewChat}
               onClearHistory={handleClearHistory}
             />
+          ) : showReinoKids ? (
+            <ReinoKidsPreview onBack={() => setShowReinoKids(false)} />
           ) : messages.length === 0 ? (
             <WelcomeHero
               onSelectPrompt={handleSelectShortcut}
+              onOpenReinoKids={() => setShowReinoKids(true)}
               composerSlot={
                 <Composer
                   variant="hero"
@@ -390,7 +442,7 @@ export default function App() {
           )}
 
           {/* Floating Scroll-to-Bottom Button when user scrolls up */}
-          {activeTab === 'julia' && showScrollBottom && (
+          {activeTab === 'inicio' && !showReinoKids && showScrollBottom && (
             <div className="pointer-events-none sticky bottom-3 z-10 flex justify-center">
               <button
                 type="button"
@@ -399,7 +451,7 @@ export default function App() {
                   scrollToBottom('smooth');
                 }}
                 aria-label="Ir para a mensagem mais recente"
-                className="pointer-events-auto inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D4AF37]/30 bg-[#13151A]/90 text-[#E8C872] shadow-lg backdrop-blur-md transition-all hover:border-[#D4AF37]/60 hover:bg-[#1A1D24]"
+                className="pointer-events-auto inline-flex h-9 w-9 items-center justify-center rounded-full reino-btn-3d text-[#33DCE0] hover:text-white"
               >
                 <ArrowDown className="h-4 w-4" />
               </button>
@@ -408,7 +460,7 @@ export default function App() {
         </div>
 
         {/* Floating Bottom Composer when a conversation is active */}
-        {activeTab === 'julia' && messages.length > 0 && (
+        {activeTab === 'inicio' && !showReinoKids && messages.length > 0 && (
           <Composer
             variant="docked"
             inputRef={composerInputRef}
@@ -421,8 +473,8 @@ export default function App() {
           />
         )}
 
-        {/* Mobile Bottom Tab Bar (Júlia · Bíblia · Aprender · Perfil) */}
-        <BottomTabBar activeTab={activeTab} onSelectTab={setActiveTab} />
+        {/* Mobile Bottom Tab Bar (Início · Biblioteca · Ferramentas · Perfil) */}
+        <BottomTabBar activeTab={activeTab} onSelectTab={handleSelectTab} />
 
         <OfflineIndicator />
       </main>

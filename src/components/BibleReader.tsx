@@ -226,25 +226,25 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
   return (
     <div className="space-y-4">
       {/* Reader Control Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#D4AF37]/20 bg-[#121210]/95 p-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/[0.09] reino-glass-row p-2.5">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => openBookPicker(false)}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#D4AF37]/25 bg-[#191712] px-3.5 text-[13.5px] font-semibold text-[#F4F1EA] transition-colors hover:border-[#D4AF37]/50 hover:text-[#E8C872]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl reino-btn-3d px-3.5 text-[13.5px] font-semibold text-white hover:text-[#33DCE0]"
           >
-            <BookOpen className="h-4 w-4 text-[#D4AF37]" />
+            <BookOpen className="h-4 w-4 text-[#08BFC1]" />
             <span>{chapterData?.book.name ?? 'Livros'}</span>
-            <ChevronDown className="h-3.5 w-3.5 text-[#D4AF37]/80" />
+            <ChevronDown className="h-3.5 w-3.5 text-[#08BFC1]/80" />
           </button>
 
           <button
             type="button"
             onClick={() => openBookPicker(true)}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#D4AF37]/20 bg-[#171612] px-3 text-[13.5px] font-medium text-[#E8C872] transition-colors hover:border-[#D4AF37]/45"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl reino-btn-3d-gold px-3 text-[13.5px] font-medium text-[#C7A653] hover:text-[#E2C679]"
           >
             <span>Cap. {chapterData?.chapter ?? position.chapter}</span>
-            <ChevronDown className="h-3.5 w-3.5 text-[#D4AF37]/80" />
+            <ChevronDown className="h-3.5 w-3.5 text-[#C7A653]/85" />
           </button>
         </div>
 
@@ -255,8 +255,8 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
             aria-pressed={overlay === 'search'}
             className={`inline-flex h-10 items-center gap-1.5 rounded-xl border px-3 text-[13px] font-medium transition-colors ${
               overlay === 'search'
-                ? 'border-[#D4AF37]/55 bg-[#1F1B11] text-[#E8C872]'
-                : 'border-transparent text-[#B8B4AA] hover:bg-[#191712] hover:text-[#F4F1EA]'
+                ? 'border-[#08BFC1]/45 bg-[#08BFC1]/14 text-[#33DCE0]'
+                : 'border-transparent text-[#B7C1D1] hover:bg-white/[0.05] hover:text-white'
             }`}
           >
             <Search className="h-4 w-4" />
@@ -271,14 +271,14 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
             aria-pressed={overlay === 'favorites'}
             className={`inline-flex h-10 items-center gap-1.5 rounded-xl border px-3 text-[13px] font-medium transition-colors ${
               overlay === 'favorites'
-                ? 'border-[#D4AF37]/55 bg-[#1F1B11] text-[#E8C872]'
-                : 'border-transparent text-[#B8B4AA] hover:bg-[#191712] hover:text-[#F4F1EA]'
+                ? 'border-[#08BFC1]/45 bg-[#08BFC1]/14 text-[#33DCE0]'
+                : 'border-transparent text-[#B7C1D1] hover:bg-white/[0.05] hover:text-white'
             }`}
           >
             <Bookmark className="h-4 w-4" />
             <span>Favoritos</span>
             {favorites.length > 0 && (
-              <span className="text-[11.5px] font-semibold tabular-nums text-[#D4AF37]">
+              <span className="text-[11.5px] font-semibold tabular-nums text-[#C7A653]">
                 ({favorites.length})
               </span>
             )}
@@ -290,7 +290,7 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
       {toastMsg && (
         <div
           role="status"
-          className="flex items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/30 bg-[#1B1810] px-3.5 py-2 text-[13px] font-medium text-[#E8C872]"
+          className="flex items-center justify-center gap-2 rounded-xl border border-[#08BFC1]/30 bg-[#14232C] px-3.5 py-2 text-[13px] font-medium text-[#33DCE0]"
         >
           <Check className="h-3.5 w-3.5" />
           <span>{toastMsg}</span>
@@ -301,20 +301,20 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
       {overlay === 'picker' && (
         <section
           aria-label="Selecionar livro e capítulo"
-          className="rounded-2xl border border-[#D4AF37]/25 bg-[#121210] p-4 space-y-4"
+          className="rounded-2xl border border-white/[0.12] reino-glass-panel p-4 space-y-4"
         >
           <div className="flex items-center justify-between gap-2">
             {pickerBook ? (
               <button
                 type="button"
                 onClick={() => setPickerBook(null)}
-                className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#D4AF37] hover:text-[#E8C872]"
+                className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#08BFC1] hover:text-[#33DCE0]"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>Voltar aos 66 livros</span>
               </button>
             ) : (
-              <h3 className="text-[15px] font-semibold text-[#F4F1EA]">
+              <h3 className="text-[15px] font-semibold text-white">
                 Escolha o livro bíblico
               </h3>
             )}
@@ -323,7 +323,7 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
               type="button"
               onClick={() => setOverlay('none')}
               aria-label="Fechar seletor"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#9A968E] hover:bg-[#1A1D24] hover:text-[#F4F1EA]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#9AA5B8] hover:bg-white/[0.07] hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -332,11 +332,11 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
           {pickerBook ? (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <p className="text-[14.5px] font-semibold text-[#E8C872]">
+                <p className="text-[14.5px] font-semibold text-[#C7A653]">
                   {pickerBook.name} · {pickerBook.chaptersCount}{' '}
                   {pickerBook.chaptersCount === 1 ? 'capítulo' : 'capítulos'}
                 </p>
-                <span className="text-[12px] text-[#9A968E]">
+                <span className="text-[12px] text-[#9AA5B8]">
                   {pickerBook.testament === 'AT'
                     ? 'Antigo Testamento'
                     : 'Novo Testamento'}
@@ -354,10 +354,10 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                         key={num}
                         type="button"
                         onClick={() => jumpToPassage(pickerBook.id, num)}
-                        className={`flex h-11 items-center justify-center rounded-xl border text-[13.5px] font-medium tabular-nums transition-colors ${
+                        className={`flex h-11 items-center justify-center rounded-xl text-[13.5px] font-medium tabular-nums transition-all ${
                           isCurrent
-                            ? 'border-[#D4AF37] bg-[#D4AF37] text-[#0A0B0E] font-semibold'
-                            : 'border-[#D4AF37]/18 bg-[#181611] text-[#F4F1EA] hover:border-[#D4AF37]/50 hover:text-[#E8C872]'
+                            ? 'reino-btn-3d-turquoise text-[#091216] font-semibold'
+                            : 'reino-btn-3d text-white hover:text-[#33DCE0]'
                         }`}
                       >
                         {num}
@@ -371,18 +371,18 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
             <div className="space-y-3">
               <div className="flex flex-col sm:flex-row gap-2.5">
                 <div className="relative flex-1">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9A968E]" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9AA5B8]" />
                   <input
                     type="text"
                     value={bookFilterQuery}
                     onChange={(e) => setBookFilterQuery(e.target.value)}
                     placeholder="Filtrar livro (ex.: Salmos, João...)"
                     aria-label="Filtrar livros da Bíblia"
-                    className="h-10 w-full rounded-xl border border-[#D4AF37]/20 bg-[#171612] pl-9 pr-3 text-[13.5px] text-[#F4F1EA] placeholder:text-[#9A968E]/70 focus:border-[#D4AF37]/55 focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-white/[0.12] bg-[#121720] pl-9 pr-3 text-[13.5px] text-white placeholder:text-[#9AA5B8]/75 focus:border-[#08BFC1]/65 focus:outline-none"
                   />
                 </div>
 
-                <div className="flex items-center gap-1 rounded-xl border border-[#D4AF37]/15 bg-[#171612] p-1">
+                <div className="flex items-center gap-1 rounded-xl border border-white/[0.1] bg-[#121720] p-1">
                   {(
                     [
                       {id: 'ALL', label: 'Todos (66)'},
@@ -396,8 +396,8 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                       onClick={() => setTestamentFilter(item.id)}
                       className={`rounded-lg px-2.5 py-1.5 text-[12px] font-medium transition-colors whitespace-nowrap ${
                         testamentFilter === item.id
-                          ? 'bg-[#D4AF37] text-[#0A0B0E] font-semibold'
-                          : 'text-[#9A968E] hover:text-[#F4F1EA]'
+                          ? 'reino-btn-3d-turquoise text-[#091216] font-semibold'
+                          : 'text-[#B7C1D1] hover:text-white'
                       }`}
                     >
                       {item.label}
@@ -416,14 +416,14 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                       onClick={() => setPickerBook(book)}
                       className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition-colors ${
                         isCurrent
-                          ? 'border-[#D4AF37]/60 bg-[#1E1A11] text-[#E8C872]'
-                          : 'border-[#D4AF37]/14 bg-[#171612]/90 text-[#F4F1EA] hover:border-[#D4AF37]/40 hover:bg-[#1B1914]'
+                          ? 'border-[#08BFC1]/55 bg-[#08BFC1]/14 text-[#33DCE0]'
+                          : 'border-white/[0.08] bg-[#161C27]/85 text-white hover:border-[#08BFC1]/35 hover:bg-[#1B2331]'
                       }`}
                     >
                       <span className="truncate text-[13.5px] font-medium">
                         {book.name}
                       </span>
-                      <span className="shrink-0 text-[11.5px] tabular-nums text-[#9A968E]">
+                      <span className="shrink-0 text-[11.5px] tabular-nums text-[#9AA5B8]">
                         {book.chaptersCount}
                       </span>
                     </button>
@@ -439,17 +439,17 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
       {overlay === 'search' && (
         <section
           aria-label="Pesquisar na Bíblia Sagrada"
-          className="rounded-2xl border border-[#D4AF37]/25 bg-[#121210] p-4 space-y-4"
+          className="rounded-2xl border border-white/[0.12] reino-glass-panel p-4 space-y-4"
         >
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-[15px] font-semibold text-[#F4F1EA]">
+            <h3 className="text-[15px] font-semibold text-white">
               Pesquisar palavras ou passagens
             </h3>
             <button
               type="button"
               onClick={() => setOverlay('none')}
               aria-label="Fechar busca"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#9A968E] hover:bg-[#1A1D24] hover:text-[#F4F1EA]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#9AA5B8] hover:bg-white/[0.07] hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -457,20 +457,20 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
 
           <form onSubmit={(e) => void handleSearchSubmit(e)} className="flex gap-2">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9A968E]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9AA5B8]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Ex.: João 3:16, Salmos 23, misericórdia..."
                 aria-label="Buscar palavra ou passagem bíblica"
-                className="h-11 w-full rounded-xl border border-[#D4AF37]/25 bg-[#171612] pl-9 pr-3 text-[14px] text-[#F4F1EA] placeholder:text-[#9A968E]/75 focus:border-[#D4AF37]/60 focus:outline-none"
+                className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#121720] pl-9 pr-3 text-[14px] text-white placeholder:text-[#9AA5B8]/75 focus:border-[#08BFC1]/65 focus:outline-none"
               />
             </div>
             <button
               type="submit"
               disabled={!searchQuery.trim() || searchLoading}
-              className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl reino-gold-gradient px-4 text-[13.5px] font-semibold text-[#0A0B0E] transition-all hover:brightness-110 disabled:opacity-50"
+              className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl reino-btn-3d-turquoise px-4 text-[13.5px] font-semibold text-[#091216] disabled:opacity-50"
             >
               {searchLoading ? 'Buscando...' : 'Buscar'}
             </button>
@@ -482,7 +482,7 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
 
           {searchResult && (
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-[#9A968E]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-[#9AA5B8]">
                 <span>
                   {searchResult.total === 0
                     ? `Nenhum versículo encontrado para "${searchResult.query}".`
@@ -501,7 +501,7 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                         searchResult.target!.verseStart,
                       )
                     }
-                    className="inline-flex items-center gap-1 text-[#D4AF37] font-medium hover:text-[#E8C872]"
+                    className="inline-flex items-center gap-1 text-[#08BFC1] font-medium hover:text-[#33DCE0]"
                   >
                     <span>
                       Abrir {searchResult.target.bookName} {searchResult.target.chapter}
@@ -520,12 +520,12 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                       onClick={() =>
                         jumpToPassage(hit.bookId, hit.chapter, hit.verse)
                       }
-                      className="w-full rounded-xl border border-[#D4AF37]/15 bg-[#171612]/85 p-3 text-left transition-colors hover:border-[#D4AF37]/45 hover:bg-[#1B1913]"
+                      className="w-full rounded-xl border border-white/[0.08] bg-[#161C27]/85 p-3 text-left transition-colors hover:border-[#08BFC1]/40 hover:bg-[#1B2331]"
                     >
-                      <span className="block text-[12.5px] font-semibold text-[#D4AF37]">
+                      <span className="block text-[12.5px] font-semibold text-[#C7A653]">
                         {hit.bookName} {hit.chapter}:{hit.verse}
                       </span>
-                      <span className="mt-1 block text-[13.5px] leading-relaxed text-[#F4F1EA]/90">
+                      <span className="mt-1 block text-[13.5px] leading-relaxed text-[#EDF2F9]">
                         {hit.text}
                       </span>
                     </button>
@@ -541,24 +541,24 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
       {overlay === 'favorites' && (
         <section
           aria-label="Versículos favoritos"
-          className="rounded-2xl border border-[#D4AF37]/25 bg-[#121210] p-4 space-y-4"
+          className="rounded-2xl border border-white/[0.12] reino-glass-panel p-4 space-y-4"
         >
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-[15px] font-semibold text-[#F4F1EA]">
+            <h3 className="text-[15px] font-semibold text-white">
               Versículos favoritos ({favorites.length})
             </h3>
             <button
               type="button"
               onClick={() => setOverlay('none')}
               aria-label="Fechar favoritos"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#9A968E] hover:bg-[#1A1D24] hover:text-[#F4F1EA]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#9AA5B8] hover:bg-white/[0.07] hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           {favorites.length === 0 ? (
-            <p className="py-4 text-center text-[13.5px] text-[#9A968E]">
+            <p className="py-4 text-center text-[13.5px] text-[#9AA5B8]">
               Toque em qualquer versículo durante a leitura para salvar seus favoritos aqui.
             </p>
           ) : (
@@ -566,13 +566,13 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
               {favorites.map((fav) => (
                 <div
                   key={fav.key}
-                  className="rounded-xl border border-[#D4AF37]/18 bg-[#171612]/90 p-3.5 space-y-2.5"
+                  className="rounded-xl border border-white/[0.08] bg-[#161C27]/85 p-3.5 space-y-2.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => jumpToPassage(fav.bookId, fav.chapter, fav.verse)}
-                      className="text-[13px] font-semibold text-[#D4AF37] hover:text-[#E8C872]"
+                      className="text-[13px] font-semibold text-[#C7A653] hover:text-[#E2C679]"
                     >
                       {fav.bookName} {fav.chapter}:{fav.verse}
                     </button>
@@ -584,7 +584,7 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                           void handleCopyVerse(fav.bookName, fav.chapter, fav.verse, fav.text)
                         }
                         aria-label="Copiar versículo favorito"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9A968E] hover:bg-[#222019] hover:text-[#E8C872]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9AA5B8] hover:bg-white/[0.07] hover:text-[#33DCE0]"
                       >
                         <Copy className="h-3.5 w-3.5" />
                       </button>
@@ -594,7 +594,7 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                           void handleShareVerse(fav.bookName, fav.chapter, fav.verse, fav.text)
                         }
                         aria-label="Compartilhar versículo favorito"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9A968E] hover:bg-[#222019] hover:text-[#E8C872]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9AA5B8] hover:bg-white/[0.07] hover:text-[#33DCE0]"
                       >
                         <Share2 className="h-3.5 w-3.5" />
                       </button>
@@ -610,13 +610,13 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                           })
                         }
                         aria-label="Remover dos favoritos"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#D4AF37] hover:bg-[#222019]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#C7A653] hover:bg-white/[0.07]"
                       >
                         <Bookmark className="h-3.5 w-3.5 fill-current" />
                       </button>
                     </div>
                   </div>
-                  <p className="text-[14px] leading-relaxed text-[#F4F1EA]/90">
+                  <p className="text-[14px] leading-relaxed text-[#EDF2F9]">
                     {fav.text}
                   </p>
                 </div>
@@ -626,33 +626,33 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
         </section>
       )}
 
-      {/* Chapter Verses Content */}
+      {/* Chapter Verses Reading Vessel */}
       {loadingChapter ? (
-        <div className="rounded-2xl border border-[#D4AF37]/15 bg-[#121210]/80 p-8 text-center">
-          <p className="text-[14px] text-[#9A968E]">Carregando capítulo...</p>
+        <div className="rounded-2xl border border-white/[0.09] reino-glass-vessel p-8 text-center">
+          <p className="text-[14px] text-[#B7C1D1]">Carregando capítulo...</p>
         </div>
       ) : chapterError ? (
-        <div className="rounded-2xl border border-red-400/25 bg-[#191316]/90 p-5 text-center space-y-3">
+        <div className="rounded-2xl border border-red-400/30 bg-[#22161B]/90 p-5 text-center space-y-3">
           <p className="text-[14px] text-red-100">{chapterError}</p>
           <button
             type="button"
             onClick={() => void loadChapter(position.bookId, position.chapter)}
-            className="inline-flex items-center rounded-xl border border-[#D4AF37]/30 bg-[#1A1D24] px-4 py-2 text-[13px] font-medium text-[#E8C872]"
+            className="inline-flex items-center rounded-xl reino-btn-3d px-4 py-2 text-[13px] font-medium text-[#33DCE0]"
           >
             Tentar novamente
           </button>
         </div>
       ) : chapterData ? (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-[#D4AF37]/18 bg-[#121210]/90 p-4 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4AF37]/12 pb-4 mb-4">
+          <div className="rounded-2xl border border-white/[0.09] reino-glass-vessel p-4 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4 mb-4">
               <div>
-                <p className="text-[11.5px] font-semibold tracking-[0.16em] text-[#D4AF37] uppercase">
+                <p className="text-[11.5px] font-semibold tracking-[0.16em] text-[#C7A653] uppercase">
                   {chapterData.book.testament === 'AT'
                     ? 'Antigo Testamento'
                     : 'Novo Testamento'}
                 </p>
-                <h3 className="mt-0.5 text-[22px] sm:text-[25px] font-bold text-[#F7F4EC]">
+                <h3 className="mt-0.5 text-[22px] sm:text-[25px] font-bold text-white">
                   {chapterData.book.name} {chapterData.chapter}
                 </h3>
               </div>
@@ -664,9 +664,9 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                     `Júlia, acabei de ler ${chapterData.book.name} capítulo ${chapterData.chapter}. Pode me ajudar a compreender o contexto e a aplicação prática desse capítulo?`,
                   )
                 }
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#D4AF37]/30 bg-[#191712] px-3 text-[12.5px] font-medium text-[#E8C872] transition-colors hover:border-[#D4AF37]/60 hover:bg-[#221F17] whitespace-nowrap"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl reino-btn-3d px-3 text-[12.5px] font-medium text-[#33DCE0] hover:text-white whitespace-nowrap"
               >
-                <MessageCircle className="h-3.5 w-3.5" />
+                <MessageCircle className="h-3.5 w-3.5 text-[#08BFC1]" />
                 <span>Estudar capítulo com a Júlia</span>
               </button>
             </div>
@@ -693,8 +693,8 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                     }}
                     className={`rounded-xl border transition-colors ${
                       isSelected || isHighlighted
-                        ? 'border-[#D4AF37]/40 bg-[#1B1810]/85'
-                        : 'border-transparent hover:bg-[#171612]/70'
+                        ? 'border-[#08BFC1]/40 bg-[#162530]/70'
+                        : 'border-transparent hover:bg-white/[0.03]'
                     }`}
                   >
                     <button
@@ -708,16 +708,20 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                     >
                       <span
                         className={`mt-1 w-6 shrink-0 text-right text-[12px] font-semibold tabular-nums ${
-                          fav || isSelected ? 'text-[#D4AF37]' : 'text-[#9A968E]/80'
+                          fav
+                            ? 'text-[#C7A653]'
+                            : isSelected
+                              ? 'text-[#08BFC1]'
+                              : 'text-[#8C97AB]'
                         }`}
                       >
                         {verse.number}
                       </span>
-                      <span className="flex-1 text-[15.5px] leading-[1.75] text-[#F4F1EA]/95">
+                      <span className="flex-1 text-[15.5px] leading-[1.76] text-[#F1F5F9]">
                         {verse.text}
                       </span>
                       {fav && (
-                        <Bookmark className="mt-1.5 h-3.5 w-3.5 shrink-0 text-[#D4AF37] fill-current" />
+                        <Bookmark className="mt-1.5 h-3.5 w-3.5 shrink-0 text-[#C7A653] fill-current" />
                       )}
                     </button>
 
@@ -734,10 +738,10 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                               text: verse.text,
                             })
                           }
-                          className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[12px] font-medium transition-colors ${
+                          className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-medium ${
                             fav
-                              ? 'border-[#D4AF37]/50 bg-[#241F13] text-[#E8C872]'
-                              : 'border-[#D4AF37]/20 bg-[#141310] text-[#D4AF37] hover:border-[#D4AF37]/45'
+                              ? 'reino-btn-3d-gold border-[#C7A653]/60 text-[#E2C679]'
+                              : 'reino-btn-3d-gold text-[#C7A653]'
                           }`}
                         >
                           <Bookmark
@@ -756,7 +760,7 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                               verse.text,
                             )
                           }
-                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#F4F1EA]/10 bg-[#141310] px-2.5 text-[12px] font-medium text-[#F4F1EA]/90 transition-colors hover:border-[#D4AF37]/35 hover:text-[#E8C872]"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-lg reino-btn-3d px-2.5 text-[12px] font-medium text-[#E5EBF3] hover:text-[#33DCE0]"
                         >
                           <Copy className="h-3.5 w-3.5" />
                           <span>Copiar</span>
@@ -772,7 +776,7 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                               verse.text,
                             )
                           }
-                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#F4F1EA]/10 bg-[#141310] px-2.5 text-[12px] font-medium text-[#F4F1EA]/90 transition-colors hover:border-[#D4AF37]/35 hover:text-[#E8C872]"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-lg reino-btn-3d px-2.5 text-[12px] font-medium text-[#E5EBF3] hover:text-[#33DCE0]"
                         >
                           <Share2 className="h-3.5 w-3.5" />
                           <span>Compartilhar</span>
@@ -785,9 +789,9 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                               `Júlia, explique ${chapterData.book.name} ${chapterData.chapter}:${verse.number}: "${verse.text}"`,
                             )
                           }
-                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#D4AF37]/20 bg-[#141310] px-2.5 text-[12px] font-medium text-[#E8C872] transition-colors hover:border-[#D4AF37]/45"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-lg reino-btn-3d px-2.5 text-[12px] font-medium text-[#33DCE0]"
                         >
-                          <MessageCircle className="h-3.5 w-3.5" />
+                          <MessageCircle className="h-3.5 w-3.5 text-[#08BFC1]" />
                           <span>Explicar</span>
                         </button>
                       </div>
@@ -797,8 +801,8 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
               })}
             </div>
 
-            {/* Bottom Chapter Prev/Next Controls */}
-            <div className="mt-6 flex items-center justify-between gap-2 border-t border-[#D4AF37]/12 pt-4">
+            {/* Bottom Chapter Prev/Next 3D Controls */}
+            <div className="mt-6 flex items-center justify-between gap-2 border-t border-white/[0.08] pt-4">
               <button
                 type="button"
                 disabled={!chapterData.prev}
@@ -806,9 +810,9 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                   chapterData.prev &&
                   jumpToPassage(chapterData.prev.bookId, chapterData.prev.chapter)
                 }
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#D4AF37]/20 bg-[#171612] px-3.5 text-[13px] font-medium text-[#F4F1EA] transition-colors hover:border-[#D4AF37]/45 hover:text-[#E8C872] disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl reino-btn-3d px-3.5 text-[13px] font-medium text-white hover:text-[#33DCE0] disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                <ArrowLeft className="h-4 w-4 text-[#D4AF37]" />
+                <ArrowLeft className="h-4 w-4 text-[#08BFC1]" />
                 <span className="truncate max-w-[125px] sm:max-w-none">
                   {chapterData.prev
                     ? `${chapterData.prev.bookName} ${chapterData.prev.chapter}`
@@ -816,7 +820,7 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                 </span>
               </button>
 
-              <span className="text-[12.5px] font-medium tabular-nums text-[#9A968E] whitespace-nowrap">
+              <span className="text-[12.5px] font-medium tabular-nums text-[#B7C1D1] whitespace-nowrap">
                 {chapterData.chapter} / {chapterData.book.chaptersCount}
               </span>
 
@@ -827,20 +831,20 @@ export function BibleReader({onAskJulia}: BibleReaderProps) {
                   chapterData.next &&
                   jumpToPassage(chapterData.next.bookId, chapterData.next.chapter)
                 }
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#D4AF37]/20 bg-[#171612] px-3.5 text-[13px] font-medium text-[#F4F1EA] transition-colors hover:border-[#D4AF37]/45 hover:text-[#E8C872] disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl reino-btn-3d px-3.5 text-[13px] font-medium text-white hover:text-[#33DCE0] disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <span className="truncate max-w-[125px] sm:max-w-none">
                   {chapterData.next
                     ? `${chapterData.next.bookName} ${chapterData.next.chapter}`
                     : 'Fim'}
                 </span>
-                <ArrowRight className="h-4 w-4 text-[#D4AF37]" />
+                <ArrowRight className="h-4 w-4 text-[#08BFC1]" />
               </button>
             </div>
           </div>
 
           {/* Respectful Attribution Footer for CC BY 4.0 Bíblia Livre */}
-          <p className="px-1 text-center text-[11.5px] leading-relaxed text-[#9A968E]/75">
+          <p className="px-1 text-center text-[11.5px] leading-relaxed text-[#9AA5B8]">
             {translation?.attribution ??
               'Bíblia Livre (BLIVRE) — Diego Santos, Mario Sérgio e Marco Teles (CC BY 4.0)'}
           </p>

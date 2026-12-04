@@ -80,8 +80,8 @@ export function Composer({
     const el = textareaRef.current;
     if (!el) return;
     el.style.height = 'auto';
-    const maxHeight = variant === 'hero' ? 180 : 160;
-    const minHeight = variant === 'hero' ? 54 : 30;
+    const maxHeight = variant === 'hero' ? 160 : 150;
+    const minHeight = variant === 'hero' ? 42 : 28;
     const nextHeight = Math.min(el.scrollHeight, maxHeight);
     el.style.height = `${Math.max(nextHeight, minHeight)}px`;
   }, [value, variant, textareaRef]);
@@ -197,34 +197,34 @@ export function Composer({
       className={
         isHero
           ? 'w-full'
-          : 'pointer-events-none sticky bottom-0 z-10 w-full bg-gradient-to-t from-[#0A0B0E] via-[#0A0B0E]/92 to-transparent pt-4 pb-3 px-4 sm:px-6'
+          : 'pointer-events-none sticky bottom-0 z-10 w-full bg-gradient-to-t from-[#10141B] via-[#10141B]/90 to-transparent pt-3 pb-2.5 px-4 sm:px-6'
       }
     >
       <div className={`mx-auto w-full ${isHero ? 'max-w-[640px]' : 'pointer-events-auto max-w-[780px]'}`}>
         <div
-          className={`relative rounded-2xl border backdrop-blur-xl transition-all duration-200 ${
+          className={`relative rounded-[22px] border reino-glass-vessel transition-all duration-200 ${
             isHero
-              ? 'border-[#D4AF37]/25 bg-[#121210]/95 px-4 pt-3.5 pb-3 shadow-[0_20px_56px_rgba(0,0,0,0.55)] focus-within:border-[#D4AF37]/55'
-              : 'border-[#D4AF37]/22 bg-[#121210]/92 px-4 pt-3 pb-2.5 shadow-[0_14px_40px_rgba(0,0,0,0.5)] focus-within:border-[#D4AF37]/50'
+              ? 'border-[#08BFC1]/28 px-4 pt-3.5 pb-2.5 focus-within:border-[#08BFC1]/65'
+              : 'border-[#08BFC1]/24 px-4 pt-3 pb-2.5 focus-within:border-[#08BFC1]/60'
           }`}
         >
           <textarea
             ref={textareaRef}
-            rows={isHero ? 2 : 1}
+            rows={1}
             value={value}
             onChange={(e) => onChange(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Pergunte qualquer coisa à Júlia..."
             aria-label="Pergunte qualquer coisa à Júlia"
-            className={`w-full resize-none bg-transparent text-[#F4F1EA] placeholder:text-[#9A968E]/80 focus:outline-none ${
+            className={`w-full resize-none bg-transparent text-white placeholder:text-[#98A4B8] focus:outline-none ${
               isHero
-                ? 'max-h-[180px] min-h-[54px] text-[15.5px] leading-[1.55]'
-                : 'max-h-[160px] min-h-[30px] text-[15px] leading-[1.55]'
+                ? 'max-h-[160px] min-h-[42px] text-[15px] leading-[1.55]'
+                : 'max-h-[150px] min-h-[28px] text-[15px] leading-[1.55]'
             }`}
           />
 
           <div className="mt-2 flex items-center justify-between gap-2">
-            {/* Left '+' quick-prompt menu */}
+            {/* Left '+' quick-prompt 3D glass button */}
             <div ref={menuContainerRef} className="relative">
               <button
                 type="button"
@@ -232,15 +232,15 @@ export function Composer({
                 aria-label="Mais opções de início rápido"
                 aria-expanded={isMenuOpen}
                 title="Sugestões rápidas"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-[#B9B3A4] transition-colors duration-150 hover:bg-[#1E1C16] hover:text-[#E8C872] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]/70"
+                className="inline-flex h-10 w-10 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl reino-btn-3d text-[#D8E0EC] hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#08BFC1]"
               >
-                <Plus className="h-5 w-5" strokeWidth={1.85} />
+                <Plus className="h-[19px] w-[19px]" strokeWidth={1.9} />
               </button>
 
               {isMenuOpen && (
                 <div
                   role="menu"
-                  className="absolute bottom-12 left-0 z-30 w-60 rounded-xl border border-[#D4AF37]/25 bg-[#151411] p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.75)]"
+                  className="absolute bottom-13 left-0 z-30 w-60 rounded-xl border border-white/12 reino-glass-panel p-1.5"
                 >
                   {QUICK_INSERT_OPTIONS.map((opt) => (
                     <button
@@ -248,7 +248,7 @@ export function Composer({
                       type="button"
                       role="menuitem"
                       onClick={() => handlePickTemplate(opt.prompt)}
-                      className="flex w-full items-center rounded-lg px-3 py-2.5 text-left text-[13px] text-[#F4F1EA] transition-colors hover:bg-[#1E1C15] hover:text-[#E8C872]"
+                      className="flex w-full items-center rounded-lg px-3 py-2.5 text-left text-[13px] text-white transition-colors hover:bg-[#08BFC1]/14 hover:text-[#33DCE0]"
                     >
                       {opt.label}
                     </button>
@@ -261,7 +261,7 @@ export function Composer({
                         setIsMenuOpen(false);
                         onNewChat();
                       }}
-                      className="mt-1 flex w-full items-center border-t border-[#D4AF37]/12 px-3 py-2.5 text-left text-[13px] text-[#D4AF37] transition-colors hover:bg-[#1E1C15]"
+                      className="mt-1 flex w-full items-center border-t border-white/10 px-3 py-2.5 text-left text-[13px] text-[#C7A653] transition-colors hover:bg-[#C7A653]/10"
                     >
                       Nova conversa
                     </button>
@@ -270,23 +270,23 @@ export function Composer({
               )}
             </div>
 
-            {/* Right Voice Dictation + Gold Send/Stop Action */}
-            <div className="flex items-center gap-1.5">
+            {/* Right Voice Dictation + 3D Turquoise Send / Stop Action */}
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleVoiceToggle}
                 aria-label={isListening ? 'Parar ditado por voz' : 'Falar com a Júlia'}
                 title={isListening ? 'Ouvindo...' : 'Falar com a Júlia'}
-                className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]/70 ${
+                className={`inline-flex h-10 w-10 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl reino-btn-3d-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#08BFC1] ${
                   isListening
-                    ? 'bg-[#D4AF37]/20 text-[#E8C872] animate-pulse'
-                    : 'text-[#D4AF37] hover:bg-[#1E1C16] hover:text-[#E8C872]'
+                    ? 'border-[#C7A653] text-[#E2C679]'
+                    : 'text-[#C7A653] hover:text-[#E2C679]'
                 }`}
               >
                 {isListening ? (
-                  <MicOff className="h-[19px] w-[19px]" strokeWidth={1.85} />
+                  <MicOff className="h-[18px] w-[18px]" strokeWidth={1.9} />
                 ) : (
-                  <Mic className="h-[19px] w-[19px]" strokeWidth={1.85} />
+                  <Mic className="h-[18px] w-[18px]" strokeWidth={1.9} />
                 )}
               </button>
 
@@ -296,7 +296,7 @@ export function Composer({
                   onClick={onStop}
                   title="Interromper resposta"
                   aria-label="Interromper resposta"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/45 bg-[#1B1811] text-[#E8C872] transition-all duration-150 hover:border-[#E8C872]/75 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]"
+                  className="inline-flex h-10 w-10 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl reino-btn-3d border-[#08BFC1]/45 text-[#33DCE0] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#08BFC1]"
                 >
                   <Square className="h-3.5 w-3.5 fill-current" />
                 </button>
@@ -307,13 +307,11 @@ export function Composer({
                   disabled={!canSend}
                   title="Enviar mensagem"
                   aria-label="Enviar mensagem"
-                  className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E8C872] ${
-                    canSend
-                      ? 'reino-gold-gradient text-[#0A0B0E] shadow-[0_4px_16px_rgba(212,175,55,0.28)] hover:brightness-110 active:scale-[0.97]'
-                      : 'bg-[#D4AF37]/85 text-[#0A0B0E]/80 hover:bg-[#D4AF37] disabled:opacity-55 disabled:cursor-not-allowed'
+                  className={`inline-flex h-10 w-10 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl reino-btn-3d-turquoise text-[#091216] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#33DCE0] ${
+                    !canSend ? 'opacity-65 cursor-not-allowed' : ''
                   }`}
                 >
-                  <ArrowUp className="h-[19px] w-[19px]" strokeWidth={2.25} />
+                  <ArrowUp className="h-[19px] w-[19px]" strokeWidth={2.4} />
                 </button>
               )}
             </div>
@@ -321,7 +319,7 @@ export function Composer({
         </div>
 
         {voiceNotice && (
-          <p className="mt-2 text-center text-[12px] text-[#E8C872]/90">
+          <p className="mt-2 text-center text-[12px] text-[#C7A653]">
             {voiceNotice}
           </p>
         )}

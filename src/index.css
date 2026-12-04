@@ -5,14 +5,13 @@
   --font-brand: "Montserrat", "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-obsidian: #0A0B0E;
-  --color-graphite: #13151A;
-  --color-graphite-elevated: #1A1D24;
-  --color-gold: #D4AF37;
-  --color-gold-light: #E8C872;
-  --color-gold-deep: #9E7B2F;
-  --color-ivory: #F4F1EA;
-  --color-stone: #9A968E;
+  --color-abyss: #0E1218;
+  --color-graphite: #171B23;
+  --color-graphite-elevated: #1E2430;
+  --color-turquoise: #08BFC1;
+  --color-turquoise-bright: #33DCE0;
+  --color-gold: #C7A653;
+  --color-gold-light: #E2C679;
 }
 
 @layer base {
@@ -20,17 +19,17 @@
   body,
   #root {
     height: 100%;
-    background-color: #0A0B0E;
-    color: #F4F1EA;
+    background-color: #11151C;
+    color: #FFFFFF;
     font-family: var(--font-sans);
-    letter-spacing: 0.008em;
+    letter-spacing: 0.005em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(212, 175, 55, 0.22) transparent;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
   }
 
   *::-webkit-scrollbar {
@@ -43,87 +42,251 @@
   }
 
   *::-webkit-scrollbar-thumb {
-    background: rgba(212, 175, 55, 0.2);
+    background: rgba(255, 255, 255, 0.16);
     border-radius: 9999px;
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    background: rgba(212, 175, 55, 0.36);
+    background: rgba(8, 191, 193, 0.38);
   }
 }
 
-/* Subtle diagonal obsidian texture echoing the Reino Design emblem backdrop */
-.reino-obsidian-texture {
-  background-color: #0A0B0E;
+/* Deep architectural graphite canvas with calm, controlled atmospheric lighting */
+.reino-tech-canvas {
+  background-color: #11151C;
   background-image:
-    repeating-linear-gradient(
-      -45deg,
-      rgba(244, 241, 234, 0.012) 0px,
-      rgba(244, 241, 234, 0.012) 1px,
-      transparent 1px,
-      transparent 7px
-    );
+    radial-gradient(ellipse 80% 42% at 50% -8%, rgba(8, 191, 193, 0.11) 0%, rgba(23, 27, 35, 0.25) 52%, transparent 80%),
+    radial-gradient(circle at 88% 12%, rgba(199, 166, 83, 0.05) 0%, transparent 34%),
+    linear-gradient(180deg, #10141B 0%, #171B23 48%, #10141B 100%);
 }
 
-/* Ultra-subtle vertical architectural slat rhythm echoing the Reino Design office */
+/* Subtle architectural vertical rhythm for sidebar edge */
 .reino-architectural-slats {
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(212, 175, 55, 0.022) 0px,
-    rgba(212, 175, 55, 0.022) 1px,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
     transparent 1px,
-    transparent 18px
+    transparent 20px
   );
 }
 
-/* Warm indirect top cove lighting */
+/* Soft indirect top aura (replaces noisy neon glow) */
 .reino-ambient-cove {
   background: radial-gradient(
-    ellipse 62% 210px at 50% -35px,
-    rgba(212, 175, 55, 0.095) 0%,
-    rgba(158, 123, 47, 0.032) 48%,
+    ellipse 58% 180px at 50% -40px,
+    rgba(8, 191, 193, 0.10) 0%,
+    rgba(66, 108, 255, 0.03) 50%,
     transparent 100%
   );
 }
 
-/* Brushed metallic gold surfaces & text */
-.reino-gold-gradient {
-  background-image: linear-gradient(135deg, #E8C872 0%, #D4AF37 52%, #9E7B2F 100%);
+/* Frosted architectural glass for top & bottom bars */
+.reino-glass-bar {
+  background: rgba(18, 22, 30, 0.78);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
 }
 
+/* Modal / popover glass panel */
+.reino-glass-panel {
+  background: linear-gradient(
+    160deg,
+    rgba(30, 36, 48, 0.86) 0%,
+    rgba(19, 23, 31, 0.94) 100%
+  );
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 20px 48px rgba(4, 7, 13, 0.58);
+}
+
+/* Primary Focal Vessel (Composer & active reader surface) */
+.reino-glass-vessel {
+  background: linear-gradient(
+    165deg,
+    rgba(31, 37, 49, 0.74) 0%,
+    rgba(20, 25, 34, 0.88) 100%
+  );
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 18px 42px rgba(5, 8, 14, 0.52),
+    0 0 0 1px rgba(8, 191, 193, 0.10);
+}
+
+.reino-glass-vessel:focus-within {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 20px 48px rgba(5, 8, 14, 0.58),
+    0 0 28px rgba(8, 191, 193, 0.12);
+}
+
+/* Quiet frosted glass row for cards & list items (restrained borders, zero neon fatigue) */
+.reino-glass-row {
+  background: linear-gradient(
+    155deg,
+    rgba(30, 36, 47, 0.56) 0%,
+    rgba(21, 25, 34, 0.72) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 20px rgba(5, 8, 14, 0.28);
+}
+
+.reino-glass-row:hover {
+  background: linear-gradient(
+    155deg,
+    rgba(35, 42, 55, 0.72) 0%,
+    rgba(24, 29, 39, 0.84) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    0 12px 28px rgba(5, 8, 14, 0.38),
+    0 0 18px rgba(8, 191, 193, 0.08);
+}
+
+/* Tactile 3D Glass Button (neutral graphite glass volume) */
+.reino-btn-3d {
+  background: linear-gradient(
+    180deg,
+    rgba(45, 53, 68, 0.78) 0%,
+    rgba(27, 32, 43, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.45),
+    0 4px 12px rgba(4, 7, 13, 0.42);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reino-btn-3d:hover:not(:disabled) {
+  border-color: rgba(8, 191, 193, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.48),
+    0 6px 16px rgba(4, 7, 13, 0.48),
+    0 0 12px rgba(8, 191, 193, 0.10);
+}
+
+.reino-btn-3d:active:not(:disabled) {
+  transform: translateY(1px) scale(0.975);
+  box-shadow:
+    inset 0 1.5px 3px rgba(0, 0, 0, 0.42),
+    0 2px 6px rgba(4, 7, 13, 0.35);
+}
+
+/* Tactile 3D Gold-Accented Glass Button (Mic / New Chat) */
+.reino-btn-3d-gold {
+  background: linear-gradient(
+    180deg,
+    rgba(46, 43, 38, 0.82) 0%,
+    rgba(28, 28, 32, 0.94) 100%
+  );
+  border: 1px solid rgba(199, 166, 83, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 214, 146, 0.22),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.48),
+    0 4px 12px rgba(4, 7, 13, 0.42);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reino-btn-3d-gold:hover:not(:disabled) {
+  border-color: rgba(199, 166, 83, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 214, 146, 0.28),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.48),
+    0 6px 16px rgba(4, 7, 13, 0.48),
+    0 0 12px rgba(199, 166, 83, 0.14);
+}
+
+.reino-btn-3d-gold:active:not(:disabled) {
+  transform: translateY(1px) scale(0.975);
+  box-shadow:
+    inset 0 1.5px 3px rgba(0, 0, 0, 0.42),
+    0 2px 6px rgba(4, 7, 13, 0.35);
+}
+
+/* Tactile 3D Primary Turquoise Button (Send / Primary CTAs) */
+.reino-btn-3d-turquoise {
+  background-image: linear-gradient(180deg, #25D6D8 0%, #08BFC1 54%, #069A9D 100%);
+  border: 1px solid rgba(114, 244, 245, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -2px 0 rgba(3, 74, 78, 0.58),
+    0 6px 18px rgba(8, 191, 193, 0.26),
+    0 2px 6px rgba(4, 7, 13, 0.4);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reino-btn-3d-turquoise:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 0 rgba(3, 74, 78, 0.58),
+    0 8px 22px rgba(8, 191, 193, 0.34),
+    0 2px 8px rgba(4, 7, 13, 0.44);
+}
+
+.reino-btn-3d-turquoise:active:not(:disabled) {
+  transform: translateY(1px) scale(0.975);
+  box-shadow:
+    inset 0 2px 4px rgba(3, 62, 66, 0.48),
+    0 2px 8px rgba(8, 191, 193, 0.2);
+}
+
+/* Sculpted 3D Glass Icon Tile inside rows */
+.reino-icon-tile-3d {
+  background: linear-gradient(
+    160deg,
+    rgba(24, 44, 54, 0.78) 0%,
+    rgba(20, 26, 36, 0.94) 100%
+  );
+  border: 1px solid rgba(8, 191, 193, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 4px 10px rgba(4, 7, 13, 0.38);
+}
+
+/* Brushed metallic gold text (#C7A653) */
 .reino-gold-text {
-  background-image: linear-gradient(180deg, #F3DC94 0%, #D4AF37 58%, #A68232 100%);
+  background-image: linear-gradient(180deg, #E8CE86 0%, #C7A653 60%, #9E8037 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.reino-glass-panel {
-  background: rgba(19, 21, 26, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-@keyframes gold-breathe {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 1px rgba(212, 175, 55, 0.45),
-      0 0 14px rgba(212, 175, 55, 0.22),
-      0 0 28px rgba(158, 123, 47, 0.12);
-    opacity: 0.92;
+@keyframes reino-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
-  50% {
-    box-shadow:
-      0 0 0 2px rgba(232, 200, 114, 0.72),
-      0 0 22px rgba(212, 175, 55, 0.42),
-      0 0 40px rgba(212, 175, 55, 0.18);
+  to {
     opacity: 1;
+    transform: translateY(0);
   }
 }
 
-.animate-gold-breathe {
-  animation: gold-breathe 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+.reino-enter {
+  animation: reino-fade-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes caret-pulse {
@@ -141,8 +304,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-gold-breathe,
+  .reino-enter,
   .animate-caret-pulse {
     animation: none;
+  }
+  .reino-btn-3d,
+  .reino-btn-3d-gold,
+  .reino-btn-3d-turquoise {
+    transition: none;
   }
 }
