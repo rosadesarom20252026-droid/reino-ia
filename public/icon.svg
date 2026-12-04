@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14171E" />
+      <stop offset="100%" stop-color="#0A0B0E" />
+    </linearGradient>
+    <linearGradient id="gold" x1="16" y1="24" x2="112" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F3DC94" />
+      <stop offset="40%" stop-color="#D4AF37" />
+      <stop offset="75%" stop-color="#A68232" />
+      <stop offset="100%" stop-color="#E8C872" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)" />
+  <rect x="2" y="2" width="124" height="124" rx="26" stroke="#D4AF37" stroke-opacity="0.28" stroke-width="2" />
+  <g transform="translate(14 31) scale(0.833)">
+    <path d="M57.5 6L30.5 34.5L38.2 42.2L57.5 21.8V6Z" fill="url(#gold)" />
+    <path d="M62.5 6L89.5 34.5L81.8 42.2L62.5 21.8V6Z" fill="url(#gold)" />
+    <path d="M8 17.5L37.5 47.5L30.2 54.5L14.8 36.2L8 17.5Z" fill="url(#gold)" />
+    <path d="M112 17.5L82.5 47.5L89.8 54.5L105.2 36.2L112 17.5Z" fill="url(#gold)" />
+    <path d="M57.5 34.5L38.5 55.2H26.4L17.2 42.8L22.5 67.5H43.2L57.5 52.2V34.5Z" fill="url(#gold)" />
+    <path d="M62.5 34.5L81.5 55.2H93.6L102.8 42.8L97.5 67.5H76.8L62.5 52.2V34.5Z" fill="url(#gold)" />
+  </g>
+</svg>

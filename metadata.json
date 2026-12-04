@@ -1,0 +1,6 @@
+{
+  "name": "Reino IA",
+  "description": "Assistente executiva conversacional de luxo do ecossistema Reino Design, apresentada por Júlia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
